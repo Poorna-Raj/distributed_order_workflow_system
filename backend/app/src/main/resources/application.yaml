@@ -1,3 +1,26 @@
 spring:
   application:
     name: ows
+  datasource:
+    url: jdbc:mysql://localhost:3306/ows
+    password: codse242f-042
+    username: root
+    jpa:
+      hibernate:
+        ddl-auto: create-drop
+        naming:
+          physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+      show-sql: true
+      defer-datasource-initialization: true
+      properties:
+        hibernate:
+          dialect: org.hibernate.dialect.MySQLDialect
+    sql:
+      init:
+        mode: always
+
+  app:
+    jwt:
+      secret: DMcyxVP3VVbKav4OkbIeeJ/6H9MpynnQaDUebKtvFfE=
+      expiration: 3600000
+      refresh-expiration: 86400000

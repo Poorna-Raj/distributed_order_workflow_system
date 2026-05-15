@@ -25,4 +25,20 @@ public class Product {
 
     @Column(nullable = false)
     private double price;
+
+    public boolean hasStock(int requestedQuantity) {
+        return this.stock >= requestedQuantity;
+    }
+
+    public void reduceStock(int quantity) {
+        if (hasStock(quantity)) {
+            this.stock -= quantity;
+        } else {
+            throw new IllegalStateException("Insufficient stock for product: " + this.name);
+        }
+    }
+
+    public void increaseStock(int quantity) {
+        this.stock += quantity;
+    }
 }

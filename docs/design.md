@@ -5,6 +5,7 @@
 The Smart Order Workflow System is a backend-focused workflow and order lifecycle management platform designed to simulate real-world enterprise backend architecture while remaining achievable for a solo developer.
 
 The project focuses on:
+
 - Modular backend architecture
 - Event-driven workflows
 - Asynchronous processing
@@ -14,6 +15,7 @@ The project focuses on:
 
 The system is NOT intended to be a full enterprise-scale microservices platform.  
 Instead, it is designed as:
+
 - A modular monolith using Spring Boot
 - A lightweight Go event-processing service
 - A realistic portfolio project for backend/system engineering
@@ -36,24 +38,29 @@ Instead, it is designed as:
 # Tech Stack
 
 ## Frontend
+
 - Next.js
 - TypeScript
 - Tailwind CSS
 
 ## Main Backend
+
 - Spring Boot
 - Spring Security
 - Spring Data JPA
 - JWT Authentication
 
 ## Event Service
+
 - Go
 - Gin
 
 ## Database
+
 - MySQL
 
 ## Future Optional Additions
+
 - Docker
 - Redis
 - RabbitMQ
@@ -80,6 +87,7 @@ Go Gin Event Service
 # Core Concept
 
 The Spring Boot application handles:
+
 - Business logic
 - Authentication
 - Order management
@@ -88,6 +96,7 @@ The Spring Boot application handles:
 - Transactions
 
 The Go service handles:
+
 - Timers
 - Delayed jobs
 - Async processing
@@ -101,12 +110,14 @@ The Go service handles:
 # 1. Authentication System
 
 ## Features
+
 - User registration
 - User login
 - JWT authentication
 - Role-based access control
 
 ## Roles
+
 - ADMIN
 - STAFF
 
@@ -115,6 +126,7 @@ The Go service handles:
 # 2. Order Management
 
 ## Features
+
 - Create order
 - Update order status
 - Cancel order
@@ -137,6 +149,7 @@ EXPIRED
 # 3. Inventory Management
 
 ## Features
+
 - Add products
 - Update stock
 - Track inventory
@@ -149,6 +162,7 @@ EXPIRED
 Handled by the Go service.
 
 ## Features
+
 - Payment timeout handling
 - Automatic order expiration
 - Delayed background jobs
@@ -219,49 +233,49 @@ src/main/java/com/project
 
 # Users Table
 
-| Column | Type |
-|---|---|
-| id | bigint |
-| name | varchar |
-| email | varchar |
+| Column   | Type    |
+| -------- | ------- |
+| id       | bigint  |
+| name     | varchar |
+| email    | varchar |
 | password | varchar |
-| role | varchar |
+| role     | varchar |
 
 ---
 
 # Products Table
 
-| Column | Type |
-|---|---|
-| id | bigint |
-| name | varchar |
-| stock | int |
-| price | decimal |
+| Column | Type    |
+| ------ | ------- |
+| id     | bigint  |
+| name   | varchar |
+| stock  | int     |
+| price  | decimal |
 
 ---
 
 # Orders Table
 
-| Column | Type |
-|---|---|
-| id | bigint |
-| customer_name | varchar |
-| status | varchar |
-| total | decimal |
-| created_at | datetime |
-| expires_at | datetime |
+| Column        | Type     |
+| ------------- | -------- |
+| id            | bigint   |
+| customer_name | varchar  |
+| status        | varchar  |
+| total         | decimal  |
+| created_at    | datetime |
+| expires_at    | datetime |
 
 ---
 
 # Order Items Table
 
-| Column | Type |
-|---|---|
-| id | bigint |
-| order_id | bigint |
-| product_id | bigint |
-| quantity | int |
-| price | decimal |
+| Column     | Type    |
+| ---------- | ------- |
+| id         | bigint  |
+| order_id   | bigint  |
+| product_id | bigint  |
+| quantity   | int     |
+| price      | decimal |
 
 ---
 
@@ -270,9 +284,11 @@ src/main/java/com/project
 # Authentication APIs
 
 ## POST /auth/register
+
 Create user account.
 
 ## POST /auth/login
+
 Authenticate user and return JWT token.
 
 ---
@@ -280,18 +296,23 @@ Authenticate user and return JWT token.
 # Order APIs
 
 ## POST /orders
+
 Create order.
 
 ## GET /orders
+
 Get all orders.
 
 ## GET /orders/{id}
+
 Get order details.
 
 ## PATCH /orders/{id}/status
+
 Update order status.
 
 ## POST /orders/{id}/expire
+
 Expire order.
 
 ---
@@ -299,12 +320,15 @@ Expire order.
 # Product APIs
 
 ## POST /products
+
 Create product.
 
 ## GET /products
+
 Get all products.
 
 ## PATCH /products/{id}
+
 Update product.
 
 ---
@@ -327,12 +351,15 @@ Example Request:
 # Security
 
 ## Authentication
+
 - JWT-based authentication
 
 ## Authorization
+
 - Role-based access control
 
 ## Passwords
+
 - BCrypt hashing
 
 ---
@@ -340,6 +367,7 @@ Example Request:
 # Future Enhancements
 
 ## Optional Features
+
 - Email notifications
 - Dashboard analytics
 - Audit logging
@@ -354,6 +382,7 @@ Example Request:
 # Learning Goals
 
 # Spring Boot
+
 - Modular architecture
 - JPA relationships
 - Security
@@ -361,6 +390,7 @@ Example Request:
 - REST API design
 
 # Go
+
 - Gin framework
 - Goroutines
 - Timers
@@ -368,6 +398,7 @@ Example Request:
 - Service communication
 
 # Systems Design
+
 - Async workflows
 - Service separation
 - Event-driven concepts
@@ -378,6 +409,7 @@ Example Request:
 # Development Phases
 
 # Phase 1 — Core Backend
+
 - Authentication
 - Products
 - Orders
@@ -387,6 +419,7 @@ Example Request:
 ---
 
 # Phase 2 — Frontend
+
 - Dashboard
 - Order pages
 - Product pages
@@ -395,6 +428,7 @@ Example Request:
 ---
 
 # Phase 3 — Go Event Service
+
 - Timeout scheduler
 - Expiration handling
 - Callback APIs
@@ -402,6 +436,7 @@ Example Request:
 ---
 
 # Phase 4 — Integration
+
 - Connect services
 - Refactor architecture
 - Improve error handling
@@ -409,6 +444,7 @@ Example Request:
 ---
 
 # Phase 5 — Deployment
+
 - Docker basics
 - docker-compose
 - Local deployment
@@ -418,6 +454,7 @@ Example Request:
 # Non-Goals
 
 The project will NOT initially include:
+
 - Kubernetes
 - Full microservices architecture
 - Kafka
@@ -431,6 +468,7 @@ The project will NOT initially include:
 # Portfolio Value
 
 This project demonstrates:
+
 - Backend engineering
 - Systems thinking
 - Event-driven workflows

@@ -2,17 +2,16 @@ package com.abbys.ows.data.order;
 
 import com.abbys.ows.data.orderItem.OrderItem;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "tbl_orders")
-@Data
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
@@ -32,12 +31,12 @@ public class Order {
     private double total;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<OrderItem> items;
+    private List<OrderItem> items = new ArrayList<>();
 
     @Column(nullable = false,updatable = false)
     private LocalDateTime createdAt;
 
-    @Column(nullable = false,updatable = false)
+    @Column(nullable = false)
     private LocalDateTime expiresAt;
 
     @PrePersist

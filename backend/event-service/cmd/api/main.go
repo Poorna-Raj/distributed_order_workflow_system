@@ -1,17 +1,13 @@
 package main
 
 import (
-	"net/http"
+	"event_service/internal/handler"
 
 	"github.com/gin-gonic/gin"
 )
 
 func main() {
 	router := gin.Default()
-	router.GET("/ping", func(c *gin.Context) {
-		c.JSON(http.StatusOK, gin.H{
-			"message": "pong",
-		})
-	})
-	router.Run()
+	router.POST("/schedule-expiration", handler.ScheduleExpiration)
+	router.Run(":8081")
 }

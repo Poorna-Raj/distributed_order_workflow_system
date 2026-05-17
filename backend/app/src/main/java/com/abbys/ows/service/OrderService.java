@@ -12,6 +12,7 @@ import com.abbys.ows.data.product.Product;
 import com.abbys.ows.data.product.ProductRepository;
 import com.abbys.ows.exception.InsufficientStockException;
 import com.abbys.ows.exception.NotFoundException;
+import com.abbys.ows.service.client.EventServiceClient;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -27,6 +28,7 @@ import java.util.stream.Collectors;
 public class OrderService {
     private final OrderRepository orderRepository;
     private final ProductRepository productRepository;
+    private final EventServiceClient eventServiceClient;
 
     public OrderResponse createOrder(CreateOrderRequest request) {
         log.info("Creating new order for customer:{}", request.getCustomerName());
@@ -64,6 +66,7 @@ public class OrderService {
 
         order.setTotal(total);
         Order savedOrder = orderRepository.save(order);
+        eventServiceClient.scheduleExpiration(savedOrder.getId(),30);
 
         log.info("Order created successfully with id: {} and total: {}", savedOrder.getId(), total);
         return mapToOrderResponse(savedOrder);

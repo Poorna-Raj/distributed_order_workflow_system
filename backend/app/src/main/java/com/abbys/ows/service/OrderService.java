@@ -66,7 +66,8 @@ public class OrderService {
 
         order.setTotal(total);
         Order savedOrder = orderRepository.save(order);
-        eventServiceClient.scheduleExpiration(savedOrder.getId(),30);
+        /* TODO:: There could be a timing issue because the order expiration set to 15 mins after creation so check for proper value */
+        eventServiceClient.scheduleExpiration(savedOrder.getId(), 30);
 
         log.info("Order created successfully with id: {} and total: {}", savedOrder.getId(), total);
         return mapToOrderResponse(savedOrder);

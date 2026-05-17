@@ -14,15 +14,15 @@ import java.util.Map;
 public class EventServiceClient {
     private final RestTemplate restTemplate;
 
-    public void scheduleExpiration(Long orderId,int timeoutSeconds){
+    public void scheduleExpiration(Long orderId, int timeoutSeconds) {
         String url = "http://localhost:8081/schedule-expiration";
 
-        Map<String,Object> payload = Map.of(
-                "orderId",orderId,
-                "timeoutSeconds",timeoutSeconds
+        Map<String, Object> payload = Map.of(
+                "orderId", orderId,
+                "timeoutSeconds", timeoutSeconds
         );
 
-        try{
+        try {
             ResponseEntity<String> response = restTemplate.postForEntity(
                     url,
                     payload,
@@ -34,7 +34,7 @@ public class EventServiceClient {
                     orderId,
                     response.getStatusCode()
             );
-        } catch(Exception e){
+        } catch (Exception e) {
             log.error(
                     "Failed to schedule expiration for order {}",
                     orderId,

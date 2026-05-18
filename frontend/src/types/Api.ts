@@ -1,4 +1,7 @@
 export interface ApiError {
   message: string;
-  status?: number;
+  status: number;
+  error: string;
+  path: string;
+  timestamp: string;
 }
